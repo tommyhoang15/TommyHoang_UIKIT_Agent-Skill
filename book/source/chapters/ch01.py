@@ -7,7 +7,7 @@ def _visit_form(color=True):
 <div class="t-lg w7">Book a site visit</div><div class="t-sm c5" style="margin-bottom:12px">Sunrise Residences · Tower B</div>
 <span class="label">Preferred date</span><div class="input" style="margin-bottom:10px">Sat, 14 Dec</div>
 <span class="label">Time</span>
-<div class="row" style="gap:6px;margin-bottom:12px"><span class="chip">9:00</span><span class="chip" style="background:{soft};color:{acc};font-weight:700">10:30</span><span class="chip">14:00</span><span class="chip">16:30</span></div>
+<div class="row" style="gap:6px;margin-bottom:12px"><span class="chip" style="flex:1;text-align:center;padding:4px 0">9:00</span><span class="chip" style="flex:1;text-align:center;padding:4px 0;background:{soft};color:{acc};font-weight:700">10:30</span><span class="chip" style="flex:1;text-align:center;padding:4px 0">14:00</span><span class="chip" style="flex:1;text-align:center;padding:4px 0">16:30</span></div>
 <span class="btn" style="background:{acc};color:#fff;display:block">Request visit</span></div>'''
 
 def _shell():

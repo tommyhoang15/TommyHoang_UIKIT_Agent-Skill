@@ -102,4 +102,4 @@ def gap(px, label=None, vertical=True, w=None):
 
 def swatch(hexv, w=28, h=28, r=6, label=None):
     lab = f'<div class="t-xs c6" style="margin-top:3px;text-align:center">{esc(label)}</div>' if label else ""
-    return f'<div><div style="width:{w}px;height:{h}px;border-radius:{r}px;background:{hexv}"></div>{lab}</div>'
+    return f'<div><div style="width:{w}px;height:{h}px;border-radius:{r}px;background:{hexv};box-shadow:inset 0 0 0 1px rgba(15,23,42,.1)"></div>{lab}</div>'

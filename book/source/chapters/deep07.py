@@ -103,9 +103,9 @@ EXTRA = {
             "Raw sizes, white bleeds", "1:1 crop + inner border"),
     single('<div class="ui row" style="gap:14px;align-items:center">' + "".join(
         f'<div style="text-align:center"><div style="width:44px;height:44px;border-radius:50%;margin:0 auto;{st}">{inner}</div><div class="t-xs c5" style="margin-top:5px;width:78px">{lab}</div></div>'
-        for st, inner, lab in [("background:" + ROSE, "", "Photo, cropped"), ("background:#e0e7ff;color:#3730a3;font-weight:700;font-size:15px;line-height:44px", "TM", "Initials fallback"),
+        for st, inner, lab in [("background:" + ROSE, "", "Photo"), ("background:#e0e7ff;color:#3730a3;font-weight:700;font-size:15px;line-height:44px", "TM", "Initials fallback"),
                                ("background:#f1f5f9;display:flex;align-items:center;justify-content:center", icon("user", 20, "#94a3b8"), "No name yet"),
-                               ("background:#f1f5f9;opacity:.7", "", "Loading")]) + '</div>', "Every avatar state"),
+                               ("background:linear-gradient(90deg,#e2e8f0,#f1f5f9 50%,#e2e8f0)", "", "Loading")]) + '</div>', "Every avatar state"),
     INCODE(("CSS", """.avatar {
   inline-size: 2.75rem; aspect-ratio: 1; border-radius: 50%;
   object-fit: cover; object-position: 50% 30%;   /* favour faces */

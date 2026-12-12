@@ -25,17 +25,18 @@ def _curve(name, b, color="#4f46e5", w=118, h=90):
             f'<div class="w6" style="font-size:10.5px">{name}</div><div class="mono c5" style="font-size:8px">{",".join(str(v) for v in b)}</div></div>')
 
 
-def _strip(fn, n=6, w=380, label="", color="#4f46e5", vals=None):
+def _strip(fn, n=6, w=360, label="", color="#4f46e5", vals=None):
     vals = vals or [fn(i / (n - 1)) for i in range(n)]
-    track = w - 110
-    tx = track / 1.1
+    inset = 12                      # room for the square's half width at 0
+    tx = (w - 2 * inset) / 1.12     # leave room for an 8-10% overshoot
     cells = ""
     for i, x in enumerate(vals):
         t = i / (len(vals) - 1)
-        cells += (f'<div style="position:relative;height:18px;border-bottom:1px solid #f1f5f9">'
-                  f'<div style="position:absolute;left:{tx:.0f}px;top:0;bottom:0;border-left:1px dashed #cbd5e1"></div>'
-                  f'<div style="position:absolute;left:{x * tx - 6:.0f}px;top:3px;width:12px;height:12px;border-radius:3px;background:{color};opacity:{0.35 + 0.65 * t:.2f}"></div></div>')
-    return f'<div style="width:{track + 10}px;padding-left:6px"><div class="t-xs c5" style="margin-bottom:2px">{label}</div>{cells}</div>'
+        cells += (f'<div style="position:relative;height:18px;border-bottom:1px solid #eef2f6">'
+                  f'<div style="position:absolute;left:{inset + tx:.0f}px;top:0;bottom:0;border-left:1px dashed #cbd5e1"></div>'
+                  f'<div style="position:absolute;left:{inset + x * tx - 6:.0f}px;top:3px;width:12px;height:12px;border-radius:3px;background:{color};opacity:{0.35 + 0.65 * t:.2f}"></div></div>')
+    return (f'<div style="width:{w}px;margin:0 auto"><div class="t-xs c5" style="margin-bottom:3px">{label}</div>'
+            f'<div style="background:#fff;border:1px solid #e2e8f0;border-radius:8px;padding:2px 0">{cells}</div></div>')
 
 
 def _spring(t, z=.55, f=2.2):

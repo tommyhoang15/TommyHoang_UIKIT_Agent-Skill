@@ -234,7 +234,7 @@ test.each(pairs)("%s on %s", (fg, bg, min) => {
     H("What must reach which ratio"),
     P("WCAG 2.2 sets two thresholds that cover almost every case. The figure below marks each element of a typical form with the ratio it must meet against its background."),
     anatomy(card('<span class="label">Email ' + mk(1) + '</span><div class="input" style="border-color:#8a94a6">linh@sunrise.vn ' + mk(2) + '</div><div class="help" style="margin-bottom:8px">We send the visit confirmation here ' + mk(3) + '</div>'
-                 '<div class="row" style="gap:8px"><span class="btn btn-p btn-sm" style="outline:2px solid #4f46e5;outline-offset:2px">Send ' + mk(4, True) + '</span><span class="row" style="gap:4px;font-size:11px" class="c6">' + icon("info", 13, "#64748b") + ' Help ' + mk(5) + '</span></div>', w=290),
+                 '<div class="row" style="gap:8px">' + ring('<span class="btn btn-p btn-sm" style="line-height:1.4">Send ' + mk(4, True) + '</span>', 6, "#4f46e5") + '<span class="row" style="gap:4px;font-size:11px" class="c6">' + icon("info", 13, "#64748b") + ' Help ' + mk(5) + '</span></div>', w=290),
             ["**Label text:** 4.5:1 (normal text).", "**Input border:** 3:1 against the page; it identifies the control.", "**Help text:** 4.5:1, it carries information.",
              "**Button text 4.5:1, focus ring 3:1** against adjacent colors.", "**Meaningful icon:** 3:1."],
             "WCAG 2.2 targets, by element"),

@@ -29,15 +29,15 @@ def _b(variant, state="default"):
     if state == "hover":
         st = {"primary": "background:#3730a3;color:#fff;", "secondary": "background:#f1f5f9;color:#1e293b;border-color:#94a3b8;",
               "tertiary": "background:#eef2ff;color:#3730a3;", "destructive": "background:#b91c1c;color:#fff;"}[variant]
-    if state == "focus":
-        st += "outline:2px solid #4338ca;outline-offset:2px;"
+    focus = state == "focus"
     if state == "disabled":
         st = "background:#f1f5f9;color:#94a3b8;border-color:#e2e8f0;"
     lab = {"primary": "Save", "secondary": "Cancel", "tertiary": "Details", "destructive": "Delete"}[variant]
     if state == "loading":
         lab = "Saving…" if variant == "primary" else lab
         st += "opacity:.85;"
-    return f'<span style="{base}{st}">{lab}</span>'
+    out = f'<span style="{base}{st}line-height:1.4">{lab}</span>'
+    return ring(out, 7, "#4338ca") if state == "focus" else out
 
 
 def _state_cell(html_, dark=False):
@@ -112,7 +112,7 @@ EXTRA = {
     P("Both buttons below look identical. Only one works with Tab, Enter and Space, announces itself to a screen reader and shows a focus ring. The difference is free if you start from the right element or primitive."),
     compare('<div class="ui" style="width:200px"><div style="display:inline-block;background:#4338ca;color:#fff;font-size:11px;font-weight:600;padding:6px 12px;border-radius:7px">Book visit</div>'
             '<div class="mono" style="font-size:9px;color:#b91c1c;margin-top:8px;line-height:1.5">&lt;div onClick&gt;<br>Tab: skipped<br>Screen reader: "Book visit"<br>Enter / Space: nothing</div></div>',
-            '<div class="ui" style="width:200px"><span style="display:inline-block;background:#4338ca;color:#fff;font-size:11px;font-weight:600;padding:6px 12px;border-radius:7px;outline:2px solid #4338ca;outline-offset:2px">Book visit</span>'
+            '<div class="ui" style="width:200px">' + ring('<span style="display:inline-block;background:#4338ca;color:#fff;font-size:11px;font-weight:600;padding:6px 12px;border-radius:7px;line-height:1.4">Book visit</span>', 7, "#4338ca") + ''
             '<div class="mono" style="font-size:9px;color:#15803d;margin-top:8px;line-height:1.5">&lt;button&gt;<br>Tab: focus ring<br>Screen reader: "Book visit, button"<br>Enter / Space: activates</div></div>',
             "Hand-built", "Native element"),
     H("One button, every variant, every state"),
@@ -203,7 +203,7 @@ export const Keyboard: Story = {
            + '<div class="card" style="width:140px;padding:9px"><div class="row" style="gap:5px;font-size:9.5px;color:#64748b">' + icon("palette", 11, "#64748b") + ' Figma</div>'
            + '<div style="margin:8px 0">' + _b("primary") + '</div><div style="font-size:9px;color:#475569;line-height:1.5">Variant = Primary<br>Size = md<br>Loading = false</div></div>'
            + '<div class="card" style="width:150px;padding:9px"><div class="row" style="gap:5px;font-size:9.5px;color:#64748b">' + icon("code", 11, "#64748b") + ' Dev Mode</div>'
-           + '<div class="mono" style="font-size:8.5px;background:#0f172a;color:#e2e8f0;border-radius:5px;padding:6px;margin-top:8px;line-height:1.5">import { Button }<br>&nbsp;from "@/ui/button"<br>&lt;Button variant=<br>&nbsp;"primary"&gt;Save&lt;/Button&gt;</div></div>'
+           + '<div class="mono" style="font-size:8px;background:#0f172a;color:#e2e8f0;border-radius:5px;padding:6px 7px;margin-top:8px;line-height:1.55;white-space:nowrap">import { Button }<br>&nbsp;&nbsp;from "@/ui/button"<br><br>&lt;Button<br>&nbsp;&nbsp;variant="primary"&gt;<br>&nbsp;&nbsp;Save<br>&lt;/Button&gt;</div></div>'
            + '<div class="card" style="width:140px;padding:9px"><div class="row" style="gap:5px;font-size:9.5px;color:#64748b">' + icon("sparkle", 11, "#64748b") + ' AI tool</div>'
            + '<div style="font-size:9px;color:#475569;line-height:1.5;margin-top:8px">Uses Button from the library. Reads guidelines.md: one primary per view.</div></div>'
            + '</div>', "Design, code and AI share one source"),

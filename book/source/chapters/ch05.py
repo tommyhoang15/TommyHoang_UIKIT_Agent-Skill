@@ -117,7 +117,7 @@ CHAPTER = {
         ]},
         {"title": "Measure contrast, don't eyeball it", "new": True, "blocks": [
             P("Here is a real palette from a popular collection (a cyan primary with blue-grey neutrals), converted to OKLCH and measured against white using the WCAG 2.2 formula:"),
-            TABLE(["Token", "HEX", "OKLCH", "White text on it", "Use for"],
+            TABLE(["Token", "HEX", "OKLCH", "On white", "Use for"],
                   [[n, h, oklch_str(h), _verdict(contrast("#ffffff", h)), u] for n, h, u in PAL1], "mono"),
             P("Two lessons stand out. The shade that *looks* most like the brand (500) fails as a button background with white text, so the primary button must be 700. And the grey that feels right for secondary text (500) narrowly fails on white, so it has to be 600 or darker. Put these checks in your tooling (a Figma plugin, axe or Storybook's a11y addon in CI), not your memory."),
         ]},

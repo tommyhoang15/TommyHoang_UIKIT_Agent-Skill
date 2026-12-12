@@ -1,6 +1,7 @@
 """Layout audit: finds content that spills out of figure panels or past the page
 content box, and reports how full each page is. Usage: python3 audit_layout.py build/X.html"""
 import sys, weasyprint
+sys.setrecursionlimit(20000)
 
 PANEL = ("cmp-col", "solo", "t-col", "quick", "tip")
 

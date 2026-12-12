@@ -51,13 +51,15 @@ def _agent_card(title, body, tone="#e0e7ff", fg="#3730a3"):
 
 
 def _mini_dash(order, moved=False, reason=False):
-    nav = "".join(f'<div style="height:6px;border-radius:3px;background:{"#4f46e5" if i == 0 else "#cbd5e1"};margin:5px 0;width:{w}px"></div>' for i, w in enumerate(order))
     hl = "outline:2px dashed #ef4444;outline-offset:1px;" if moved else ""
+    nav = "".join(f'<div style="height:6px;border-radius:3px;background:{"#4f46e5" if i == 0 else "#cbd5e1"};margin:5px 0;width:{w}px"></div>' for i, w in enumerate(order))
     rs = ('<div style="font-size:8.5px;color:#4338ca;margin-top:3px">' + icon("sparkle", 9, "#4338ca") + ' Because you viewed riverside units</div>') if reason else ""
     slot = ('<div style="border:1px solid #c7d2fe;background:#eef2ff;border-radius:5px;padding:5px">'
             '<div style="font-size:9px;font-weight:600">Riverside picks</div>'
             '<div class="row" style="gap:4px;margin-top:4px">' + photo(22, 30, OCEAN, 3) + photo(22, 30, SKY, 3) + photo(22, 30, LEAF, 3) + '</div>' + rs + '</div>')
-    btn = f'<span class="btn btn-p btn-sm" style="font-size:8.5px;padding:2px 7px;{hl}">+ Listing</span>'
+    btn = f'<span class="btn btn-p btn-sm" style="font-size:8.5px;padding:2px 7px;line-height:1.4">+ Listing</span>'
+    if moved:
+        btn = ring(btn, 0, "#ef4444", 2, 2, "dashed")
     top = f'<div class="row between" style="margin-bottom:6px"><span class="w7" style="font-size:10px">Today</span>{btn}</div>'
     side = f'<div style="width:44px;flex:none;border-right:1px solid #e2e8f0;padding-right:6px;{hl if moved else ""}">{nav}</div>'
     return (f'<div class="ui card" style="width:200px;padding:8px"><div class="row" style="gap:8px;align-items:flex-start">{side}'

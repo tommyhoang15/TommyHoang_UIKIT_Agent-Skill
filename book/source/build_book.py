@@ -14,8 +14,20 @@ CHAPTERS = [f"ch{n:02d}" for n in range(0, 14)]
 FIG_SCALE = 1.15
 
 
+_KEEP = re.compile(r"^\s*(border(-(top|right|bottom|left))?(-width)?|outline(-width)?|outline-offset)\s*$")
+
+
 def _scale_num(s, f):
-    return re.sub(r"(-?\d+(?:\.\d+)?)px", lambda m: f"{float(m.group(1)) * f:.2f}px", s)
+    """Scale px numbers in a CSS declaration list, except border and outline widths:
+    a 1px hairline must stay 1px in print, or it reads as a heavy rule."""
+    out = []
+    for d in s.split(";"):
+        prop = d.split(":", 1)[0]
+        if ":" in d and _KEEP.match(prop):
+            out.append(d)
+        else:
+            out.append(re.sub(r"(-?\d+(?:\.\d+)?)px", lambda m: f"{float(m.group(1)) * f:.2f}px", d))
+    return ";".join(out)
 
 
 def scale_px(s, f=FIG_SCALE):
@@ -110,8 +122,8 @@ def render_principle(ch, pr):
     new = '<span class="new">New in 2026</span>' if pr.get("new") else ""
     body = "".join(render_block(b) for b in flatten(pr["blocks"]))
     eb = esc(ch_label(ch)) if ch.get("intro") else f'{esc(ch_label(ch))} · {esc(ch["title"])}'
-    return (f'<section class="principle" id="{slug(pr["title"])}"><div class="eyebrow">{eb}</div>'
-            f'<h2>{esc(pr["title"])}{new}</h2>{body}</section>')
+    return (f'<section class="principle" id="{slug(pr["title"])}"><div class="eyebrow">{eb}{new}</div>'
+            f'<h2>{esc(pr["title"])}</h2>{body}</section>')
 
 
 def render_chapter(ch):
@@ -129,9 +141,9 @@ def cover():
     mock = window('''<div class="ui"><div class="row between"><div class="t-lg w7">Projects</div><span class="btn btn-p btn-sm">+ New project</span></div>
 <div class="divider"></div>
 <div class="col">
-<div class="row"><span class="avatar av1">TH</span><div class="grow"><div class="w6">Tower landing page</div><div class="t-sm c5">Updated 2 hours ago</div></div><span class="badge b-green">Live</span></div>
-<div class="row"><span class="avatar av2">AN</span><div class="grow"><div class="w6">360° virtual tour</div><div class="t-sm c5">Updated yesterday</div></div><span class="badge b-amber">In review</span></div>
-<div class="row"><span class="avatar av3">MK</span><div class="grow"><div class="w6">Design system v2</div><div class="t-sm c5">3 days ago</div></div><span class="badge b-brand">Draft</span></div>
+<table style="width:100%;border-collapse:collapse"><tr><td style="width:34px;vertical-align:middle;padding:4px 0"><span class="avatar av1">TH</span></td><td style="vertical-align:middle;padding:4px 0 4px 10px"><div class="w6">Tower landing page</div><div class="t-sm c5">Updated 2 hours ago</div></td><td style="vertical-align:middle;text-align:right;padding:4px 0;white-space:nowrap"><span class="badge b-green">Live</span></td></tr></table>
+<table style="width:100%;border-collapse:collapse"><tr><td style="width:34px;vertical-align:middle;padding:4px 0"><span class="avatar av2">AN</span></td><td style="vertical-align:middle;padding:4px 0 4px 10px"><div class="w6">360° virtual tour</div><div class="t-sm c5">Updated yesterday</div></td><td style="vertical-align:middle;text-align:right;padding:4px 0;white-space:nowrap"><span class="badge b-amber">In review</span></td></tr></table>
+<table style="width:100%;border-collapse:collapse"><tr><td style="width:34px;vertical-align:middle;padding:4px 0"><span class="avatar av3">MK</span></td><td style="vertical-align:middle;padding:4px 0 4px 10px"><div class="w6">Design system v2</div><div class="t-sm c5">3 days ago</div></td><td style="vertical-align:middle;text-align:right;padding:4px 0;white-space:nowrap"><span class="badge b-brand">Draft</span></td></tr></table>
 </div></div>''', title="playbook.app")
     return f'''<section class="cover"><div class="gridbg"></div>
 <div class="blob" style="width:6in;height:6in;right:-2in;top:-2in;background:radial-gradient(circle,rgba(99,102,241,.75) 0,rgba(99,102,241,0) 65%)"></div>
@@ -195,11 +207,17 @@ def build(out_pdf):
     import weasyprint
     chapters = load_chapters()
     css = open(os.path.join(ROOT, "style.css")).read()
-    sh = shadows.css(os.path.join(ROOT, "build", "shadows"))
-    body = cover() + front(chapters) + "".join(render_chapter(c) for c in chapters)
-    doc = f"<!doctype html><html lang='en'><head><meta charset='utf-8'><title>{TITLE} {YEAR}</title><meta name='author' content='{AUTHOR_FULL}'><style>{font_faces()}\n{css}\n{scaled_kit_css(css)}\n{sh}</style></head><body>{body}</body></html>"
+    body = shadows.tag(cover() + front(chapters) + "".join(render_chapter(c) for c in chapters))
     html_path = out_pdf.replace(".pdf", ".html")
-    open(html_path, "w").write(doc)
+
+    def page(sh):
+        return f"<!doctype html><html lang='en'><head><meta charset='utf-8'><title>{TITLE} {YEAR}</title><meta name='author' content='{AUTHOR_FULL}'><style>{font_faces()}\n{css}\n{scaled_kit_css(css)}\n{sh}</style></head><body>{body}</body></html>"
+    # pass 1: lay out without shadows and measure every shadowed element
+    open(html_path, "w").write(page(""))
+    first = weasyprint.HTML(filename=html_path).render()
+    sh = shadows.exact_css(shadows.measure(first), os.path.join(ROOT, "build", "shadows"))
+    # pass 2: the same layout with one exact-size shadow image per element
+    open(html_path, "w").write(page(sh))
     weasyprint.HTML(filename=html_path).write_pdf(out_pdf)
     return chapters
 

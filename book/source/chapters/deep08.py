@@ -48,8 +48,8 @@ select { appearance: base-select; }   /* customizable select (Chromium 2025+) */
     H("Four places an accent border earns its keep"),
     P("A 3–4px strip of color is the cheapest way to add personality without adding noise. It works best where it also carries information."),
     single('<div class="ui" style="display:grid;grid-template-columns:1fr 1fr;gap:10px;width:440px">'
-           + '<div class="card" style="padding:10px;border-top:3px solid var(--brand-600)"><div class="t-xs c5">Top of a card</div><div class="w7" style="font-size:12px">Pro plan</div></div>'
-           + '<div class="card" style="padding:10px;border-left:3px solid var(--amber-500)"><div class="t-xs c5">Side of an alert</div><div class="w7" style="font-size:12px">Deposit due 18 Dec</div></div>'
+           + '<div class="card" style="padding:12px 10px 10px;background:#fff linear-gradient(var(--brand-600) 0,var(--brand-600) 3px,#fff 3px) no-repeat"><div class="t-xs c5">Top of a card</div><div class="w7" style="font-size:12px">Pro plan</div></div>'
+           + '<div class="card" style="padding:10px 10px 10px 13px;background:#fff linear-gradient(90deg,var(--amber-500) 0,var(--amber-500) 3px,#fff 3px) no-repeat"><div class="t-xs c5">Side of an alert</div><div class="w7" style="font-size:12px">Deposit due 18 Dec</div></div>'
            + '<div class="card" style="padding:10px"><div class="row" style="gap:12px;font-size:11px"><span style="border-bottom:2px solid var(--brand-600);padding-bottom:3px" class="w6">Active</span><span class="c5">Sold</span><span class="c5">Draft</span></div><div class="t-xs c5" style="margin-top:4px">Under the active tab</div></div>'
            + '<div class="card" style="padding:10px"><div class="t-xs c5">Under a section heading</div><div class="w7" style="font-size:12px">Payment schedule</div><div style="width:28px;height:3px;border-radius:2px;background:var(--brand-600);margin-top:4px"></div></div>'
            + '</div>', "Accent borders with a job"),
@@ -132,7 +132,7 @@ select { appearance: base-select; }   /* customizable select (Chromium 2025+) */
     H("Radio buttons as cards, tables as lists"),
     P("A radio group for payment plans works, but the choice is about money and time, so it deserves more room. Selectable cards show the trade-off at a glance and still behave as a radio group."),
     compare('<div class="ui" style="width:220px;font-size:11px">' + "".join(f'<label class="row" style="gap:7px;margin:5px 0"><span style="width:13px;height:13px;border-radius:50%;border:1.5px solid {"#4338ca" if o else "#94a3b8"};{"box-shadow:inset 0 0 0 3px #fff;background:#4338ca" if o else ""}"></span>{t}</label>' for t, o in [("Pay in full (−3%)", False), ("12 months", True), ("24 months", False)]) + '</div>',
-            '<div class="ui row" style="gap:6px;width:230px">' + "".join(f'<div style="flex:1;border:{"2px solid #4338ca;background:#eef2ff" if o else "1px solid #e2e8f0"};border-radius:9px;padding:7px 6px;font-size:10px"><div class="w7" style="font-size:11px">{a}</div><div class="c5" style="font-size:9px">{b}</div><div class="w6" style="margin-top:4px">{c}</div></div>' for a, b, c, o in [("Full", "−3% discount", "₫5.63B", False), ("12 mo", "0% interest", "₫484M/mo", True), ("24 mo", "4.5% interest", "₫253M/mo", False)]) + '</div>',
+            '<div class="ui row" style="gap:6px;width:230px">' + "".join(f'<div style="flex:1;border:{"2px solid #4338ca;background:#eef2ff" if o else "1px solid #e2e8f0"};border-radius:9px;padding:7px 6px;font-size:10px"><div class="w7" style="font-size:11px">{a}</div><div class="c5" style="font-size:9px">{b}</div><div class="w6" style="margin-top:4px">{c}</div></div>' for a, b, c, o in [("Full", "3% off", "₫5.63B", False), ("12 mo", "0% interest", "₫484M/mo", True), ("24 mo", "4.5% interest", "₫253M/mo", False)]) + '</div>',
             "Radio list", "Selectable cards with the numbers"),
     INCODE(("HTML", """<fieldset class="plan-cards">
   <legend>Payment plan</legend>
@@ -159,11 +159,11 @@ select { appearance: base-select; }   /* customizable select (Chromium 2025+) */
     single('<div class="ui" style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;width:450px">' + "".join(
         f'<div style="border:{b};border-radius:9px;padding:8px;background:{bg};min-height:66px"><div class="row" style="gap:5px;font-size:10px" class="w6">{icon(ic, 13, col)}<b>{t}</b></div><div class="c5" style="font-size:9px;margin-top:3px">{s}</div>{extra}</div>'
         for ic, col, t, s, b, bg, extra in [
-            ("upload", "#64748b", "Idle", "Drop PDFs or JPGs, up to 20 MB", "1.5px dashed #cbd5e1", "#fff", ""),
+            ("upload", "#64748b", "Idle", "PDF or JPG, up to 20&nbsp;MB", "1.5px dashed #cbd5e1", "#fff", ""),
             ("upload", "#4338ca", "Drag over", "Release to upload 3 files", "1.5px dashed #4338ca", "#eef2ff", ""),
             ("file", "#4338ca", "Uploading", "contract.pdf · 2.1 of 4.8 MB", "1px solid #e2e8f0", "#fff", '<div style="margin-top:6px">' + bar(44, h=4) + '</div>'),
             ("check", "#15803d", "Done", "3 files attached", "1px solid #bbf7d0", "#f0fdf4", ""),
-            ("alert", "#b45309", "Partly failed", "2 of 3 uploaded · id-back.heic not supported", "1px solid #fde68a", "#fffbeb", '<div style="font-size:9px;margin-top:4px;color:#4338ca" class="w6">Convert and retry</div>'),
+            ("alert", "#b45309", "Partly failed", "2 of 3 uploaded. HEIC files aren't supported.", "1px solid #fde68a", "#fffbeb", '<div style="font-size:9px;margin-top:4px;color:#4338ca" class="w6">Convert and retry</div>'),
             ("x", "#b91c1c", "Failed", "Connection lost. Nothing was saved.", "1px solid #fecaca", "#fef2f2", '<div style="font-size:9px;margin-top:4px;color:#4338ca" class="w6">Try again</div>')]) + '</div>',
            "Upload states"),
     INCODE(("JS", """// One state machine, so no state can be forgotten

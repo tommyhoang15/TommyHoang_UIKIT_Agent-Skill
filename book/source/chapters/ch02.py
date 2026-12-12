@@ -95,8 +95,8 @@ CHAPTER = {
                 ["Tertiary", "Text-only link style", "Cancel, Learn more"],
             ]),
             compare(
-                '<div class="ui row" style="gap:6px"><span class="btn btn-d">Delete</span><span class="btn btn-p">Preview</span><span class="btn btn-p" style="background:#16a34a">Publish</span></div>',
-                '<div class="ui row" style="gap:6px"><span class="btn btn-dt">Delete</span><span class="btn btn-s">Preview</span><span class="btn btn-p">Publish</span></div>',
+                '<div class="ui row" style="gap:6px;justify-content:center"><span class="btn btn-d" style="padding:7px 11px">Delete</span><span class="btn btn-p" style="padding:7px 11px">Preview</span><span class="btn btn-p" style="background:#16a34a;padding:7px 11px">Publish</span></div>',
+                '<div class="ui row" style="gap:6px;justify-content:center"><span class="btn btn-dt">Delete</span><span class="btn btn-s" style="padding:7px 11px">Preview</span><span class="btn btn-p" style="padding:7px 11px">Publish</span></div>',
                 "Three equals", "Ranked actions"),
             H("Destructive doesn't mean big and red"),
             P("A delete action isn't automatically the most important one on the page. If it's not the main thing people come to do, give it a secondary or tertiary style. Save the bold red button for the confirmation step, where deleting *is* the primary action."),

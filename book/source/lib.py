@@ -110,6 +110,19 @@ def mk(n, dark=False):
     return f'<span class="mk{" mk-d" if dark else ""}">{n}</span>'
 
 
+def ring(html_, radius=7, color="#4338ca", w=2, off=2, style="solid"):
+    """Focus ring that follows the control's rounded corners (WeasyPrint outlines are square)."""
+    r = radius + off + w
+    return (f'<span style="display:inline-block;vertical-align:middle;border:{w}px {style} {color};'
+            f'border-radius:{r}px;padding:{off}px;line-height:0">{html_}</span>')
+
+
+def pin(html_, n, dark=False, top=-7, right=-7):
+    """Wrap a mock element and pin a numbered marker on its top-right corner."""
+    return (f'<div style="position:relative">{html_}<span class="mk{" mk-d" if dark else ""}" '
+            f'style="position:absolute;top:{top}px;right:{right}px">{n}</span></div>')
+
+
 def legend(*notes, cols=2):
     return f'<ol class="legend" style="columns:{cols}">' + "".join(f"<li><span class='mk'>{i}</span>{md(t)}</li>" for i, t in enumerate(notes, 1)) + "</ol>"
 
@@ -175,7 +188,7 @@ def window(inner, w=None, title=""):
 def phone(inner, bg="#fff", h=None, w=None):
     hs = f"min-height:{h}px;" if h else ""
     ws = f' style="width:{w}px"' if w else ""
-    return f'<div class="phone e4 r30"{ws}><div class="phone-body" style="background:{bg};{hs}">{inner}</div></div>'
+    return f'<div class="phone e4"{ws}><div class="phone-body" style="background:{bg};{hs}">{inner}</div></div>'
 
 
 ICONS = {

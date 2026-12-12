@@ -4,12 +4,12 @@ from kit import *
 
 def _txn(name, sub, amt, neg=True, loud=False):
     if loud:
-        return f'<div class="row between" style="padding:6px 0;border-top:1px solid var(--g200)"><div><div class="w7 c9" style="font-size:13px">{name}</div><div class="w7 c9" style="font-size:12px">{sub}</div></div><span class="w7 c9" style="font-size:13px;white-space:nowrap;margin-left:8px">{amt}</span></div>'
+        return f'<div class="row between" style="padding:6px 0;border-top:1px solid var(--g200)"><div><div class="w7 c9" style="font-size:13px">{name}</div><div class="w7 c9" style="font-size:12px;white-space:nowrap">{sub}</div></div><span class="w7 c9" style="font-size:13px;white-space:nowrap;margin-left:8px">{amt}</span></div>'
     col = "var(--g900)" if neg else "var(--green-700)"
     return f'<div class="row between" style="padding:6px 0;border-top:1px solid var(--g100)"><div><div class="w6 c9 t-sm">{name}</div><div class="t-xs c5">{sub}</div></div><span class="w6 t-sm" style="color:{col};font-variant-numeric:tabular-nums;white-space:nowrap;margin-left:8px">{amt}</span></div>'
 
 
-TX = [("Highlands Coffee", "Today · Card •• 4021", "−₫65,000"), ("Sunrise JSC", "Yesterday · Salary", "+₫32,500,000"), ("Grab ride", "Yesterday · Wallet", "−₫84,000")]
+TX = [("Highlands Coffee", "Today · Card •• 4021", "−₫65,000"), ("Sunrise JSC", "Yesterday · Salary", "+₫8,500,000"), ("Grab ride", "Yesterday · Wallet", "−₫84,000")]
 
 EXTRA = {
 "Not everything can be important": [
@@ -19,7 +19,7 @@ EXTRA = {
             card('<div class="t-sm w7 c9" style="margin-bottom:4px">Recent activity</div>' + "".join(_txn(a, b, c, neg=c.startswith("−")) for a, b, c in TX), w=226),
             "Four facts, one volume", "Merchant and amount lead",
             caption="Nothing was removed. The date and card became secondary, and the incoming salary got the only color."),
-    anatomy(card('<div class="row between">' + person("LT", "Linh Tran " + mk(1), "Sales Manager " + mk(2), 2, size=36) + '<span class="badge b-green">Online</span></div><div class="divider"></div><div class="t-xs c5">linh@sunrise.vn ' + mk(3) + '</div><div class="t-xs c5">+84 90 123 4567</div><div class="row" style="gap:6px;margin-top:10px"><span class="btn btn-p btn-sm">Message ' + '</span>' + mk(4) + '<span class="btn btn-t btn-sm">View profile</span></div>', w=300),
+    anatomy(card('<div class="row between">' + person("LT", '<span style="white-space:nowrap">Linh Tran ' + mk(1) + '</span>', '<span style="white-space:nowrap">Sales Manager ' + mk(2) + '</span>', 2, size=36) + '<span class="badge b-green">Online</span></div><div class="divider"></div><div class="t-xs c5">linh@sunrise.vn ' + mk(3) + '</div><div class="t-xs c5">+84 90 123 4567</div><div class="row" style="gap:6px;margin-top:10px"><span class="btn btn-p btn-sm">Message</span><span class="btn btn-t btn-sm">View profile</span>' + mk(4) + '</div>', w=300),
             ["**Primary:** name, the largest and darkest text.", "**Secondary:** role, smaller and mid-grey.", "**Tertiary:** contact details, small and light; still 4.5:1.", "**Action:** one filled button, one quiet link."],
             "Four levels, one card"),
     INCODE(("CSS", """/* Three text roles cover almost everything */
@@ -121,7 +121,7 @@ EXTRA = {
       "**Icons can replace short labels** when the icon is unambiguous: a bed, a bath, a calendar.",
       "**Sentences beat key–value pairs** for status: *Handover in Q3 2027* reads faster than *Handover: Q3 2027*."),
     compare(card("".join(f'<div class="row between t-sm" style="padding:3px 0"><span class="c5">{a}:</span><span class="c9 w6">{b}</span></div>' for a, b in (("Bedrooms", "3"), ("Bathrooms", "2"), ("Area", "96 m²"), ("Floor", "12"), ("Direction", "South"))), w=200),
-            card('<div class="row" style="gap:12px;flex-wrap:nowrap">' + "".join(f'<span class="row t-sm w6 c9" style="gap:4px">{icon(i, 14, "var(--g500)")}{t}</span>' for i, t in (("bed", "3"), ("bath", "2"), ("area", "96 m²"))) + '</div><div class="t-sm c6" style="margin-top:8px">12th floor, facing south</div>', w=200),
+            card('<div class="row" style="gap:12px;flex-wrap:nowrap">' + "".join(f'<span class="row t-sm w6 c9" style="gap:4px;white-space:nowrap">{icon(i, 14, "var(--g500)")}{t}</span>' for i, t in (("bed", "3"), ("bath", "2"), ("area", "96 m²"))) + '</div><div class="t-sm c6" style="margin-top:8px">12th floor, facing south</div>', w=200),
             "Five labels", "Icons and a sentence"),
     INCODE(("HTML", """<!-- Keep a text alternative when an icon replaces the label -->
 <ul class="facts">

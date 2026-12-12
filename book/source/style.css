@@ -104,8 +104,8 @@ figcaption{ font-size:9.5pt; color:var(--ink3); margin-top:9px; text-align:cente
 .win-bar i{ width:8px; height:8px; border-radius:50%; background:var(--g300); display:inline-block; margin:8px 5px 0 0; }
 .win-bar span{ font-size:9.5px; color:var(--g500); margin-left:6px; vertical-align:2px; font-family:'Inter'; }
 .win-body{ padding:16px; }
-.phone{ width:200px; background:#0f172a; border-radius:30px; padding:7px; }
-.phone-body{ border-radius:24px; min-height:360px; padding:22px 12px 12px; overflow:hidden; }
+.phone{ width:200px; background:#0f172a; border-radius:28px; padding:5px; }
+.phone-body{ border-radius:23px; min-height:360px; padding:22px 12px 12px; overflow:hidden; }
 .btn{ display:inline-block; font-weight:600; font-size:13px; padding:7px 14px; border-radius:7px; border:1px solid transparent; white-space:nowrap; line-height:1.4; text-align:center; }
 .btn .icon{ vertical-align:-3px; }
 .btn-p{ background:var(--brand-700); color:#fff; }
@@ -194,3 +194,13 @@ ol.legend li .mk{ position:absolute; left:0; top:1px; }
 .ruler{ border-top:1px solid #ec4899; position:relative; }
 .tip.ip{ border-left-color:var(--teal-600); background:var(--teal-50); } .tip.ip b{ color:var(--teal-700); }
 pre.code.long{ orphans:5; widows:5; }
+
+/* ---- print fixes (Dec 12 review) ---- */
+.cmp-col,.trio .t-col,.solo,.stage,.cmp,.trio{ break-inside:avoid; }
+.principle .eyebrow .new{ margin-left:10px; vertical-align:1px; letter-spacing:.06em; font-size:7.5pt; padding:1px 8px; }
+.principle > ul{ list-style:none; padding-left:1.3em; }
+.principle > ul > li{ position:relative; }
+.principle > ul > li::before{ content:""; position:absolute; left:-.95em; top:.72em; width:5px; height:5px; border-radius:50%; background:var(--brand-500); }
+pre.code, pre.code.long{ break-inside:avoid; }
+.codewrap{ break-inside:avoid; }
+.stage > *{ max-width:100%; }
