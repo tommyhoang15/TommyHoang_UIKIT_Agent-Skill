@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>UI Refactor Playbook 2026 · Component preview</title>
+<link rel="stylesheet" href="../tokens/tokens.css">
+<link rel="stylesheet" href="ui-kit.css">
+<style>
+  body { margin: 0; background: var(--color-surface); }
+  header { padding: var(--space-8) var(--space-6) var(--space-4); font-family: var(--font-sans); color: var(--color-text); }
+  header p { color: var(--color-text-muted); margin: var(--space-1) 0 0; }
+  .themes { display: grid; grid-template-columns: repeat(auto-fit, minmax(420px, 1fr)); }
+  .themes > .pb { padding: var(--space-6); display: grid; gap: var(--space-6); align-content: start; }
+  .themes > .pb > h3 { font-size: var(--text-xs); letter-spacing: .12em; text-transform: uppercase; color: var(--color-text-subtle); }
+  .row { display: flex; flex-wrap: wrap; gap: var(--space-3); align-items: center; margin-top: var(--space-4); }
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-4); margin-top: var(--space-4); }
+  .pb-tabs, .pb-table { margin-top: var(--space-4); }
+</style>
+</head>
+<body>
+<header><h1 style="margin:0;font-size:var(--text-3xl)">UI Refactor Playbook 2026</h1><p>Component preview · light and dark themes from the same tokens</p></header>
+<div class="themes">
+<div class="pb" data-theme="light"><h3>Light</h3>
+<section class="pb-card">
+  <h2 style="font-size:var(--text-xl)">Buttons</h2>
+  <div class="row">
+    <button class="pb-btn pb-btn--primary">Book a visit</button>
+    <button class="pb-btn pb-btn--secondary">Save</button>
+    <button class="pb-btn pb-btn--tertiary">Cancel</button>
+    <button class="pb-btn pb-btn--destructive pb-btn--sm">Delete</button>
+    <button class="pb-btn pb-btn--primary" disabled>Disabled</button>
+  </div>
+</section>
+<section class="pb-card">
+  <h2 style="font-size:var(--text-xl)">Form field</h2>
+  <div class="grid2">
+    <div class="pb-field"><label class="pb-label" for="e1">Email</label><input class="pb-input" id="e1" placeholder="name@company.com"><span class="pb-help">We'll send the viewing confirmation here.</span></div>
+    <div class="pb-field"><label class="pb-label" for="e2">Phone</label><input class="pb-input" id="e2" value="090 12" aria-invalid="true"><span class="pb-error">⚠ Enter a 10-digit phone number.</span></div>
+  </div>
+</section>
+<section class="pb-card pb-card--accent">
+  <h2 style="font-size:var(--text-xl)">Badges and alerts</h2>
+  <div class="row">
+    <span class="pb-badge pb-badge--success">✓ Received</span><span class="pb-badge pb-badge--warning">! Pending</span>
+    <span class="pb-badge pb-badge--danger">✕ Missing</span><span class="pb-badge pb-badge--brand">New</span><span class="pb-badge pb-badge--ai">✦ AI</span>
+  </div>
+  <div class="pb-alert pb-alert--warning" style="margin-top:var(--space-4)"><span>!</span><div><div class="pb-alert__title">Contract expires in 7 days</div><div class="pb-help">Renew before Dec 18 to keep the current price.</div></div><button class="pb-btn pb-btn--tertiary pb-btn--sm">Renew</button></div>
+</section>
+<section class="pb-card">
+  <h2 style="font-size:var(--text-xl)">Tabs and table</h2>
+  <div class="pb-tabs" role="tablist"><button class="pb-tab" role="tab" aria-selected="true">Units</button><button class="pb-tab" role="tab">Viewings</button><button class="pb-tab" role="tab">Documents</button></div>
+  <table class="pb-table"><thead><tr><th>Unit</th><th>Type</th><th class="num">Price</th><th>Status</th></tr></thead>
+  <tbody><tr><td><b>B-1204</b></td><td>3 bed</td><td class="num">$420,000</td><td><span class="pb-badge pb-badge--success">✓ Available</span></td></tr>
+  <tr><td><b>A-0807</b></td><td>2 bed</td><td class="num">$310,000</td><td><span class="pb-badge pb-badge--warning">! Reserved</span></td></tr></tbody></table>
+</section>
+<section class="pb-card">
+  <h2 style="font-size:var(--text-xl)">States</h2>
+  <div class="grid2">
+    <div class="pb-empty"><div class="pb-empty__icon">▢</div><b>No viewing requests yet</b><span class="pb-empty__text">Share a listing and requests will appear here.</span><button class="pb-btn pb-btn--primary pb-btn--sm">Share a listing</button></div>
+    <div style="display:grid;gap:var(--space-2);align-content:center"><div class="pb-skeleton" style="height:20px;width:60%"></div><div class="pb-skeleton" style="height:14px"></div><div class="pb-skeleton" style="height:14px;width:80%"></div>
+      <div class="pb-ai-suggestion" style="margin-top:var(--space-3)"><span class="pb-ai-label">✦ Suggested by AI · not applied</span><div>Move the visit to Saturday 10:00?</div></div>
+      <div class="pb-toast" style="margin-top:var(--space-3)">Viewing cancelled <button class="pb-btn pb-btn--tertiary pb-btn--sm">Undo</button></div></div>
+  </div>
+</section>
+<section class="pb-card">
+  <h2 style="font-size:var(--text-xl)">Avatars</h2>
+  <div class="row"><div class="pb-avatar-stack"><span class="pb-avatar">TH</span><span class="pb-avatar">MK</span><span class="pb-avatar">AN</span></div><span class="pb-help">and 38 others follow</span></div>
+</section></div>
+<div class="pb" data-theme="dark"><h3>Dark</h3>
+<section class="pb-card">
+  <h2 style="font-size:var(--text-xl)">Buttons</h2>
+  <div class="row">
+    <button class="pb-btn pb-btn--primary">Book a visit</button>
+    <button class="pb-btn pb-btn--secondary">Save</button>
+    <button class="pb-btn pb-btn--tertiary">Cancel</button>
+    <button class="pb-btn pb-btn--destructive pb-btn--sm">Delete</button>
+    <button class="pb-btn pb-btn--primary" disabled>Disabled</button>
+  </div>
+</section>
+<section class="pb-card">
+  <h2 style="font-size:var(--text-xl)">Form field</h2>
+  <div class="grid2">
+    <div class="pb-field"><label class="pb-label" for="e1">Email</label><input class="pb-input" id="e1" placeholder="name@company.com"><span class="pb-help">We'll send the viewing confirmation here.</span></div>
+    <div class="pb-field"><label class="pb-label" for="e2">Phone</label><input class="pb-input" id="e2" value="090 12" aria-invalid="true"><span class="pb-error">⚠ Enter a 10-digit phone number.</span></div>
+  </div>
+</section>
+<section class="pb-card pb-card--accent">
+  <h2 style="font-size:var(--text-xl)">Badges and alerts</h2>
+  <div class="row">
+    <span class="pb-badge pb-badge--success">✓ Received</span><span class="pb-badge pb-badge--warning">! Pending</span>
+    <span class="pb-badge pb-badge--danger">✕ Missing</span><span class="pb-badge pb-badge--brand">New</span><span class="pb-badge pb-badge--ai">✦ AI</span>
+  </div>
+  <div class="pb-alert pb-alert--warning" style="margin-top:var(--space-4)"><span>!</span><div><div class="pb-alert__title">Contract expires in 7 days</div><div class="pb-help">Renew before Dec 18 to keep the current price.</div></div><button class="pb-btn pb-btn--tertiary pb-btn--sm">Renew</button></div>
+</section>
+<section class="pb-card">
+  <h2 style="font-size:var(--text-xl)">Tabs and table</h2>
+  <div class="pb-tabs" role="tablist"><button class="pb-tab" role="tab" aria-selected="true">Units</button><button class="pb-tab" role="tab">Viewings</button><button class="pb-tab" role="tab">Documents</button></div>
+  <table class="pb-table"><thead><tr><th>Unit</th><th>Type</th><th class="num">Price</th><th>Status</th></tr></thead>
+  <tbody><tr><td><b>B-1204</b></td><td>3 bed</td><td class="num">$420,000</td><td><span class="pb-badge pb-badge--success">✓ Available</span></td></tr>
+  <tr><td><b>A-0807</b></td><td>2 bed</td><td class="num">$310,000</td><td><span class="pb-badge pb-badge--warning">! Reserved</span></td></tr></tbody></table>
+</section>
+<section class="pb-card">
+  <h2 style="font-size:var(--text-xl)">States</h2>
+  <div class="grid2">
+    <div class="pb-empty"><div class="pb-empty__icon">▢</div><b>No viewing requests yet</b><span class="pb-empty__text">Share a listing and requests will appear here.</span><button class="pb-btn pb-btn--primary pb-btn--sm">Share a listing</button></div>
+    <div style="display:grid;gap:var(--space-2);align-content:center"><div class="pb-skeleton" style="height:20px;width:60%"></div><div class="pb-skeleton" style="height:14px"></div><div class="pb-skeleton" style="height:14px;width:80%"></div>
+      <div class="pb-ai-suggestion" style="margin-top:var(--space-3)"><span class="pb-ai-label">✦ Suggested by AI · not applied</span><div>Move the visit to Saturday 10:00?</div></div>
+      <div class="pb-toast" style="margin-top:var(--space-3)">Viewing cancelled <button class="pb-btn pb-btn--tertiary pb-btn--sm">Undo</button></div></div>
+  </div>
+</section>
+<section class="pb-card">
+  <h2 style="font-size:var(--text-xl)">Avatars</h2>
+  <div class="row"><div class="pb-avatar-stack"><span class="pb-avatar">TH</span><span class="pb-avatar">MK</span><span class="pb-avatar">AN</span></div><span class="pb-help">and 38 others follow</span></div>
+</section></div>
+</div>
+</body>
+</html>

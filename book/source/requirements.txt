@@ -1,0 +1,4 @@
+weasyprint>=66
+fonttools[woff]>=4.50
+pillow>=10
+pypdf>=4
