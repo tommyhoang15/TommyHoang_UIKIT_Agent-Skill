@@ -1,0 +1,5 @@
+__pycache__/
+*.pyc
+book/source/build/
+book/source/node_modules/
+.DS_Store

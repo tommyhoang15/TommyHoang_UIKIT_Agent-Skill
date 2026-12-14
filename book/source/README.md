@@ -14,6 +14,7 @@ Renders `UI-Refactor-Playbook-2026.pdf` with WeasyPrint (HTML + CSS → PDF).
 - `preview.py [first last]` · contact sheets of rendered pages for layout review
 - `view.py first last` · page images and 4-up sheets for close review
 - `audit_layout.py build/…html` · flags elements that overflow their box or the page
+- `audit_ui.py build/…html` · stricter check of figure mock-ups: elements spilling out of their card, off-centre items in a row, boxes split by a page break
 - `pagefind.py TEXT…` · prints the page a heading or phrase lands on
 
 ```bash

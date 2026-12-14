@@ -30,10 +30,15 @@ EXTRA = {
     compare('<div class="ui" style="width:220px"><span class="label">Promo code</span>' + _inp("SUMMER26", False) + '<div style="margin-top:12px">' + _btn3d("Apply code", False) + '</div></div>',
             '<div class="ui" style="width:220px"><span class="label">Promo code</span>' + _inp("SUMMER26") + '<div style="margin-top:12px">' + _btn3d("Apply code") + '</div></div>',
             "Mixed light directions", "One light, from above"),
-    anatomy('<div class="row" style="gap:28px;align-items:center">'
-            '<div style="position:relative">' + _btn3d("Pay ₫1.250.000") + ' ' + mk(1) + ' ' + mk(2) + '</div>'
-            '<div style="width:150px">' + _inp("•••• •••• 4242") + '<div style="margin-top:4px">' + mk(3) + '</div></div>'
-            '<div class="card e3" style="width:70px;height:46px;padding:6px;font-size:9.5px" class="c5">Popover ' + mk(4) + '</div></div>',
+    anatomy('<table style="border-collapse:collapse;margin:0 auto"><tr>'
+            '<td style="vertical-align:middle;text-align:center;padding:0 14px">' + _btn3d("Pay ₫1.250.000") + '</td>'
+            '<td style="vertical-align:middle;text-align:center;padding:0 14px"><div style="width:150px;text-align:left">' + _inp("•••• •••• 4242") + '</div></td>'
+            '<td style="vertical-align:middle;text-align:center;padding:0 14px"><div class="card e4" style="width:84px;padding:8px 10px;font-size:10px;text-align:left"><div class="w6 c9">Popover</div><div class="c5" style="font-size:9px">Floats above</div></div></td>'
+            '</tr><tr>'
+            '<td style="text-align:center;padding:10px 14px 0">' + mk(1) + ' ' + mk(2) + '</td>'
+            '<td style="text-align:center;padding:10px 14px 0">' + mk(3) + '</td>'
+            '<td style="text-align:center;padding:10px 14px 0">' + mk(4) + '</td>'
+            '</tr></table>',
             ["**Top edge highlight:** a 1px light inset line where light hits the raised surface.", "**Shadow below:** the button blocks light, so the shadow falls downward.",
              "**Inner shadow at the top:** the input is recessed, so its top edge is in shadow.", "**Further up = shadow further down:** offset grows with elevation, never sideways."],
             "Raised versus inset, one light source"),
@@ -60,7 +65,7 @@ EXTRA = {
 "Elevation is a token": [
     H("Five levels, each with a job"),
     P("A product rarely needs more than five elevation levels. Give each a name and a purpose, and tie its z-index to the same scale so stacking order and shadow size never disagree."),
-    single('<div class="ui row" style="gap:16px;align-items:flex-start;padding:6px 4px 2px">' + "".join(_lvl(n, nm, use, z) for n, nm, use, z in [(1, "Raised", "cards, list rows", 1), (2, "Overlay", "dropdowns, menus", 10), (3, "Popover", "popovers, toasts", 20), (4, "Dialog", "modals, sheets", 30), (5, "Drag", "item being dragged", 40)]) + '</div>',
+    single('<div class="ui row center" style="gap:16px;align-items:flex-start;padding:6px 4px 2px">' + "".join(_lvl(n, nm, use, z) for n, nm, use, z in [(1, "Raised", "cards, list rows", 1), (2, "Overlay", "dropdowns, menus", 10), (3, "Popover", "popovers, toasts", 20), (4, "Dialog", "modals, sheets", 30), (5, "Drag", "item being dragged", 40)]) + '</div>',
            "Elevation scale e1 to e5"),
     TABLE(["Level", "Use for", "z-index", "Shadow layers"],
           [["e1", "Cards resting on the page", "1", "0 1 2 + 0 1 3"], ["e2", "Menus, dropdowns, sticky headers", "10", "0 2 4 + 0 3 6"],

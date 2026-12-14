@@ -44,14 +44,14 @@ def _spring(t, z=.55, f=2.2):
     return 1 - math.exp(-z * 9 * t) * math.cos(f * 2 * math.pi * t)
 
 
-def _gantt(rows, total=600, w=360):
+def _gantt(rows, total=600, w=420):
     out = ""
     for lab, start, dur, col in rows:
         out += (f'<div class="row" style="gap:8px;margin:4px 0"><span style="width:84px;font-size:10px" class="c6">{lab}</span>'
                 f'<div style="position:relative;flex:none;width:{w - 100}px;height:12px;background:#f1f5f9;border-radius:3px">'
                 f'<div style="position:absolute;left:{start / total * (w - 100):.0f}px;width:{dur / total * (w - 100):.0f}px;height:12px;border-radius:3px;background:{col}"></div></div></div>')
-    ticks = "".join(f'<span style="position:absolute;left:{92 + i / 6 * (w - 100):.0f}px;font-size:8px" class="mono c5">{int(i * total / 6)}</span>' for i in range(7))
-    return f'<div style="width:{w}px">{out}<div style="position:relative;height:12px">{ticks}</div></div>'
+    ticks = "".join(f'<span style="position:absolute;left:{92 + i / 6 * (w - 100) - 15:.0f}px;width:30px;text-align:center;font-size:8px" class="mono c5">{int(i * total / 6)}</span>' for i in range(7))
+    return f'<div style="width:{w}px;margin:0 auto">{out}<div style="position:relative;height:12px">{ticks}</div></div>'
 
 
 EXTRA = {

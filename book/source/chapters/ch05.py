@@ -30,11 +30,11 @@ def ramp_html(hue, peak):
     for s, L, c, hx in ramp(hue, peak):
         tc = "#fff" if L < .62 else "#0f172a"
         cells.append(f'<div style="flex:1;text-align:center"><div style="height:52px;border-radius:7px;background:{hx};color:{tc};font-size:10px;font-weight:700;padding-top:18px">{s}</div><div class="mono" style="font-size:8px;color:#475569;margin-top:3px">L {L*100:.0f}<br>C {c:.3f}</div></div>')
-    return '<div class="ui row" style="gap:4px;width:600px">' + "".join(cells) + "</div>"
+    return '<div class="ui row" style="gap:4px;width:100%">' + "".join(cells) + "</div>"
 
 
 def _sw(hx, label, w=52):
-    return f'<div style="text-align:center"><div style="width:{w}px;height:{w}px;border-radius:8px;background:{hx}"></div><div class="mono c6" style="font-size:9px;margin-top:3px">{label}</div></div>'
+    return f'<div style="text-align:center"><div style="width:{w}px;height:{w}px;border-radius:8px;background:{hx};box-shadow:inset 0 0 0 1px rgba(15,23,42,.08)"></div><div class="mono c6" style="font-size:9px;margin-top:3px">{label}</div></div>'
 
 
 CHAPTER = {
@@ -48,7 +48,7 @@ CHAPTER = {
                 ["Primary (brand)", "8–10", "Actions, active states, links, highlights"],
                 ["Accents / semantic", "5–10 each", "Errors (red), warnings (amber), success (green), info, plus one or two highlight hues"],
             ]),
-            single('<div class="ui"><div class="row" style="gap:6px">' + "".join(_sw(oklch_to_hex(L, .02, 250), "", 44) for L in (.98, .93, .87, .78, .66, .55, .45, .37, .28)) + '</div><div class="row" style="gap:6px;margin-top:6px">' + "".join(_sw(oklch_to_hex(L, c, 205), "", 44) for L, c in ((.97, .03), (.9, .07), (.8, .1), (.7, .11), (.6, .1), (.53, .09), (.45, .075), (.38, .065), (.3, .05))) + '</div></div>', "Neutrals and primary, nine shades each"),
+            single('<div class="ui"><div class="row center" style="gap:6px">' + "".join(_sw(oklch_to_hex(L, .02, 250), "", 44) for L in (.98, .93, .87, .78, .66, .55, .45, .37, .28)) + '</div><div class="row center" style="gap:6px;margin-top:6px">' + "".join(_sw(oklch_to_hex(L, c, 205), "", 44) for L, c in ((.97, .03), (.9, .07), (.8, .1), (.7, .11), (.6, .1), (.53, .09), (.45, .075), (.38, .065), (.3, .05))) + '</div></div>', "Neutrals and primary, nine shades each"),
             P("This is exactly the structure of most good palette collections: a primary color, a neutral, and supporting hues, each in ten steps. Pick a collection as a starting point and tune it rather than inventing shades one at a time."),
         ]},
         {"title": "Define every shade up front", "blocks": [

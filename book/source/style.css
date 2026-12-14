@@ -160,7 +160,7 @@ figcaption{ font-size:9.5pt; color:var(--ink3); margin-top:9px; text-align:cente
 .pal-title{ font-size:9pt; letter-spacing:.18em; text-transform:uppercase; color:var(--ink3); font-weight:700; }
 .ramp{ display:flex; gap:8px; margin:10px 0 16px; }
 .ramp .s{ flex:1; }
-.ramp .sw{ border-radius:9px; height:62px; }
+.ramp .sw{ border-radius:9px; height:62px; box-shadow:inset 0 0 0 1px rgba(15,23,42,.08); }
 .ramp .meta{ font-family:'JetBrains Mono',monospace; font-size:6.8pt; color:var(--ink2); line-height:1.45; margin-top:5px; }
 .ramp .meta b{ color:var(--ink); font-family:'Be Vietnam Pro'; font-size:8.5pt; display:block; }
 .ok{ color:var(--green-700); font-weight:700 } .no{ color:var(--red-700); font-weight:700 } .mid{ color:var(--amber-700); font-weight:700 }
@@ -204,3 +204,5 @@ pre.code.long{ orphans:5; widows:5; }
 pre.code, pre.code.long{ break-inside:avoid; }
 .codewrap{ break-inside:avoid; }
 .stage > *{ max-width:100%; }
+.fit-in .input{ font-size:11.5px; padding:7px 8px; white-space:nowrap; overflow:hidden; }
+.stage > .ui.row:not(.between){ justify-content:center; }

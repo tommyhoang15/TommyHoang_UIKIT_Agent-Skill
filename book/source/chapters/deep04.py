@@ -45,8 +45,8 @@ EXTRA = {
 "Choose fonts that earn their place": [
     H("Four common pairings, tested at UI sizes"),
     P("A font choice should be judged at 13–15px inside a real component, not in a specimen at 72px. Here is the same listing card set in four families. The two on the right read best at small sizes because of their tall x-height and open shapes."),
-    single('<div class="ui row top" style="gap:8px">' + "".join(
-        f'<div class="card e1" style="width:122px;padding:9px;font-family:{ff}"><div class="mono c5" style="font-size:8px;margin-bottom:4px">{nm}</div><div style="font-size:13px;font-weight:{tw};line-height:1.2" class="c9">Riverside B-1204</div><div style="font-size:10.5px;line-height:1.45" class="c6">3 bedrooms, 112&nbsp;m², river view, handover Q3.</div><div style="font-size:13px;font-weight:700;margin-top:4px" class="cb">₫4.6B</div></div>'
+    single('<div class="ui row" style="gap:8px;align-items:stretch">' + "".join(
+        f'<div class="card e1" style="width:122px;height:132px;padding:9px;font-family:{ff};position:relative"><div><div class="mono c5" style="font-size:8px;margin-bottom:4px">{nm}</div><div style="font-size:13px;font-weight:{tw};line-height:1.2" class="c9">Riverside B-1204</div><div style="font-size:10.5px;line-height:1.45" class="c6">3 bedrooms, 112&nbsp;m², river view, handover Q3.</div></div><div style="position:absolute;left:9px;bottom:9px;font-size:13px;font-weight:700" class="cb">₫4.6B</div></div>'
         for nm, ff, tw in [("Playfair Display", "'Playfair Display'", 700), ("Lora", "Lora", 600), ("Inter", "Inter", 600), ("Be Vietnam Pro", "'Be Vietnam Pro'", 600)]) + '</div>', "Same card, four families",
         caption="Serif families carry a brand voice in headlines; the sans families stay clear in dense UI."),
     TABLE(["Pairing", "Headline", "UI and body", "Good for"],

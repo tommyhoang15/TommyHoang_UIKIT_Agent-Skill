@@ -18,6 +18,12 @@ def _room(w, h, grad=ROOM, dim=False):
                f'<div style="position:absolute;left:52%;bottom:38%;width:10%;height:10%;background:#fbbf24;border-radius:3px"></div>')
 
 
+def _isz(items):
+    top = "".join(f'<td style="height:62px;vertical-align:middle;text-align:center;padding:0 12px"><div style="display:inline-block">{el}</div></td>' for el, _ in items)
+    bot = "".join(f'<td class="t-xs c5" style="text-align:center;padding:6px 12px 0;white-space:nowrap">{cap}</td>' for _, cap in items)
+    return f'<div class="ui"><table style="border-collapse:collapse;margin:0 auto"><tr>{top}</tr><tr>{bot}</tr></table></div>'
+
+
 EXTRA = {
 "Start with good images": [
     H("One listing, two photo sets"),
@@ -74,8 +80,8 @@ EXTRA = {
 "Everything has an intended size": [
     H("Icons: draw for the size you ship"),
     P("A 64px illustration scaled down to 16px turns to mush; a 16px icon scaled up to 64px looks crude and empty. Icon sets ship size-specific versions for a reason: stroke widths and detail change with size."),
-    compare('<div class="ui row" style="gap:12px;align-items:flex-end">' + f'<div style="width:16px;height:16px;border-radius:4px;background:radial-gradient(circle at 30% 30%,#fde68a,#f59e0b 50%,#b45309);"></div>' + icon("home", 56, "#94a3b8") + '</div>',
-            '<div class="ui row" style="gap:12px;align-items:flex-end">' + icon("home", 16, "#334155") + '<div style="width:56px;height:56px;border-radius:16px;background:var(--brand-50);display:flex;align-items:center;justify-content:center">' + icon("home", 28, "#4338ca") + '</div></div>',
+    compare(_isz([('<div style="width:16px;height:16px;border-radius:4px;background:radial-gradient(circle at 30% 30%,#fde68a,#f59e0b 50%,#b45309)"></div>', "64px art at 16px"), (icon("home", 56, "#94a3b8"), "16px icon at 56px")]),
+            _isz([(icon("home", 16, "#334155"), "16px icon"), ('<div style="width:56px;height:56px;border-radius:16px;background:var(--brand-50);display:flex;align-items:center;justify-content:center">' + icon("home", 28, "#4338ca") + '</div>', "28px in a 56px tile")]),
             "Scaled: mush and emptiness", "16px icon, 28px icon in a 56px tile"),
     TABLE(["Asset", "Intended size", "If you need it bigger"],
           [["UI icon", "16–24px, 1.5–2px stroke", "Put it in a tinted tile, don't scale it"],

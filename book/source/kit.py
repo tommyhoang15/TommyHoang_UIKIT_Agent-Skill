@@ -30,6 +30,8 @@ def person(initials, name, sub, av=1, right="", size=30):
 
 def photo(h=80, w=None, grad="linear-gradient(135deg,#94a3b8,#475569)", r=8, extra=""):
     ws = f"width:{w}px;" if w else ""
+    if "border" in extra:
+        extra += "background-clip:padding-box;"
     return f'<div class="photo" style="{ws}height:{h}px;background:{grad};border-radius:{r}px;{extra}"></div>'
 
 

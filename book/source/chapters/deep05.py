@@ -120,7 +120,7 @@ grep -rhoE '#[0-9a-fA-F]{3,8}\\b|rgba?\\([^)]*\\)|oklch\\([^)]*\\)' dist/*.css \
             "Red, green, brown + legend", "Direct labels, dash, lightness"),
     P("Forms have the same trap. A red border is not an error message."),
     compare('<div class="ui" style="width:210px">' + field("Phone", "090 555", mb=0).replace('class="input"', 'class="input" style="border-color:var(--red-600)"') + '</div>',
-            '<div class="ui" style="width:210px">' + field("Phone", "090 555", err="Enter 10 digits, e.g. 090 555 0101", mb=0) + '</div>',
+            '<div class="ui" style="width:210px">' + field("Phone", "090 555", err="Enter 10 digits, e.g. 090 555 0101", mb=0).replace('<div class="err">', '<div class="err">' + icon("alert", 13).replace('style="', 'style="vertical-align:-2px;margin-right:4px;', 1)) + '</div>',
             "Red border only", "Border + icon + words"),
     INCODE(("CSS", """.input[aria-invalid="true"] {
   border-color: var(--color-danger);

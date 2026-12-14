@@ -49,8 +49,10 @@ def _inp(state, dark=False):
     bd = {"default": "#cbd5e1", "focus": "#4338ca", "error": "#dc2626", "disabled": "#e2e8f0"}[state]
     bg = "#1e293b" if dark else ("#f8fafc" if state == "disabled" else "#fff")
     fg = "#e2e8f0" if dark else ("#94a3b8" if state == "disabled" else "#0f172a")
-    if dark and state == "error":
-        bd = "#f87171"
+    if dark:
+        bd = {"default": "#64748b", "focus": "#818cf8", "error": "#f87171", "disabled": "#334155"}[state]
+        if state == "disabled":
+            bg, fg = "#162032", "#64748b"
     ring = "box-shadow:0 0 0 3px rgba(99,102,241,.3);" if state == "focus" else ""
     return (f'<div style="width:78px;margin:0 auto;font-size:9.5px;text-align:left;padding:4px 6px;border-radius:5px;border:1.5px solid {bd};background:{bg};color:{fg};{ring}">'
             f'{"" if state != "error" else ""}12A</div>')

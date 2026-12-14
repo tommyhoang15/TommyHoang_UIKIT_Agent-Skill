@@ -28,7 +28,7 @@ CHAPTER = {
         {"title": "Elevation is a token", "blocks": [
             P("Shadows communicate *height*: how far above the page something floats. A dropdown is above the content; a modal is above everything. If every designer draws their own shadow, height becomes meaningless."),
             P("Define a small set of elevation levels, five is plenty, and treat them like any other token:"),
-            single('<div class="ui row" style="gap:18px;padding:10px 0 24px">' + "".join(f'<div class="card e{i}" style="width:76px;height:64px;padding:8px"><div class="mono c6">e{i}</div><div class="t-xs c5">{t}</div></div>' for i, t in ((1, "cards"), (2, "buttons"), (3, "dropdowns"), (4, "popovers"), (5, "modals"))) + '</div>', "Five elevation levels"),
+            single('<div class="ui row center" style="gap:18px;padding:10px 0 24px">' + "".join(f'<div class="card e{i}" style="width:76px;height:64px;padding:8px"><div class="mono c6">e{i}</div><div class="t-xs c5">{t}</div></div>' for i, t in ((1, "cards"), (2, "buttons"), (3, "dropdowns"), (4, "popovers"), (5, "modals"))) + '</div>', "Five elevation levels"),
             CODE(""":root {
   --shadow-1: 0 1px 3px rgb(15 23 42 / .12), 0 1px 2px rgb(15 23 42 / .20);
   --shadow-2: 0 3px 6px rgb(15 23 42 / .15), 0 2px 4px rgb(15 23 42 / .12);

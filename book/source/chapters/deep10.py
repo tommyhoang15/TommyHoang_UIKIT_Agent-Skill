@@ -219,11 +219,11 @@ function nextAction(steps: AgentStep[]) {
 "Make trust visible": [
     H("Three signals, one quiet pattern"),
     P("Trust signals work when they look the same everywhere, sit next to the claim they support and stay small. Use a single visual language for three jobs: who made it, where it came from, and how fresh it is."),
-    trio([("Who made it", "neutral", '<div class="ui card" style="width:126px;padding:8px"><div style="font-size:10px;line-height:1.4">Bright 2BR with a river view, 5 min to Metro.</div>'
+    trio([("Who made it", "neutral", '<div class="ui card" style="width:126px;padding:8px;min-height:86px"><div style="font-size:10px;line-height:1.4">Bright 2BR with a river view, 5 min to Metro.</div>'
                                       '<div style="margin-top:6px"><span class="badge b-brand" style="font-size:8.5px;white-space:nowrap">' + icon("sparkle", 9, "#3730a3") + ' AI draft</span><div style="font-size:8.5px;color:#64748b;margin-top:3px">Edited by Minh, 9:40</div></div></div>'),
-          ("Where it's from", "neutral", '<div class="ui card" style="width:126px;padding:8px"><div style="font-size:10px">Avg rent nearby</div><div class="w8" style="font-size:15px">$1,840<sup style="font-size:8px;color:#4338ca"> 1</sup></div>'
+          ("Where it's from", "neutral", '<div class="ui card" style="width:126px;padding:8px;min-height:86px"><div style="font-size:10px">Avg rent nearby</div><div class="w8" style="font-size:15px">$1,840<sup style="font-size:8px;color:#4338ca"> 1</sup></div>'
                                        '<div style="font-size:8.5px;color:#64748b;border-top:1px solid #f1f5f9;margin-top:5px;padding-top:4px"><span style="color:#4338ca">Source 1:</span> 214 listings, District 2, Nov 2026</div></div>'),
-          ("How fresh", "neutral", '<div class="ui card" style="width:126px;padding:8px"><div class="row between" style="font-size:10px"><span>Unit 12A</span><span class="badge b-green" style="font-size:8.5px">Available</span></div>'
+          ("How fresh", "neutral", '<div class="ui card" style="width:126px;padding:8px;min-height:86px"><div class="row between" style="font-size:10px"><span>Unit 12A</span><span class="badge b-green" style="font-size:8.5px">Available</span></div>'
                                   '<div class="row" style="gap:4px;font-size:8.5px;color:#64748b;margin-top:6px">' + icon("clock", 9, "#64748b") + ' Checked 2 hours ago</div>'
                                   '<div class="row" style="gap:4px;font-size:8.5px;color:#b45309;margin-top:3px">' + icon("alert", 9, "#b45309") + ' Price from Oct</div></div>')],
          caption="Same size, same position, same tone across the product."),
